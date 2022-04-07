@@ -117,7 +117,7 @@ As any machine learning technique, our models are also limited to the data they 
 # Citation
 
 Please kindly cite our papers to support further development:
-Nagy A. et al: [COVIDOUTCOME—estimating COVID severity based on mutation signatures in the SARS-CoV-2 genome](https://academic.oup.com/database/article-abstract/doi/10.1093/database/baab020/6272506) Database (2021)
+Nagy A. et al: [COVIDOUTCOME—estimating COVID severity based on mutation signatures in the SARS-CoV-2 genome Database](https://academic.oup.com/database/article-abstract/doi/10.1093/database/baab020/6272506) (2021)
 
 
 
