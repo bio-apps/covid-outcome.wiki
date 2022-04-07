@@ -10,6 +10,9 @@ The model is based on 67708 SARS-CoV-2 genomes and corresponding patient data fr
 It also provides a prediction pipeline, where one can predict the outcome of the disease from a genome sample. The uploaded genome is analyzed and a prediction is made by one of the suitable models based on the user’s choice. Next to the prediction, we also output the found annotated mutations for the sample.
 
 # Training pipeline
+<p align="center">
+<img src="https://user-images.githubusercontent.com/18504544/162149890-a25c1e6f-56f3-4ea7-ac85-0b156873a78d.jpeg" width="850"/>
+</p>
 
 ## Data
 The SARS-CoV-2 samples are downloaded from the GISAID database. The samples that have patient status information and uploaded between 01/01/2020 and 12/31/2021 to the database are used in the train set generation. Patient status are mapped to severe and mild values, severe and deceased patient statuses are mapped to severe, non-hospitalized and asymptomous samples are mapped to mild. Samples with hospitalized or other patient statuses are filtered out, as well as samples with invalid patient age or non-human host.
@@ -40,6 +43,9 @@ The synonym and rare mutations - that appeared less than 10% of the severe sampl
 # Models
 
 ## CovidOutcome with Jadbio including age
+<p align="center">
+<img src="https://user-images.githubusercontent.com/18504544/162149979-0865d5fc-679e-4a05-86e8-f8c5b37a0e17.png" width="900"/>
+</p>
 
 The training set includes 5892 severe and 5892 mild samples, with 251 mutations and the age of the patient as the features.
 
@@ -49,9 +55,20 @@ Statistically Equivalent Signature (SES) algorithm (with hyper-parameters: maxK 
 
 Ridge Logistic Regression (with penalty hyper-parameter lambda = 1.0) is used for prediction. The target of the prediction is the cohort (mild or severe) of the sample, 1 meaning severe 0 meaning mild. The relative strength of the predictors based on the logistic model is shown in the following figure.
 
-The bootstrap-corrected cross-validated mean estimate of the AUC and accuracy are 0.883 and 0.826. The ROC AUC of the final model and the density plot of the cross-validated predicted probability of belonging to a specific class against the actual class of the samples are shown in the next figures.
+<p align="center">
+<img src="https://user-images.githubusercontent.com/18504544/162150280-80a3f82f-4e5d-49ec-a8fb-92faf411e03b.png" width="1000"/>
+</p>
+
+The bootstrap-corrected cross-validated mean estimate of the AUC and accuracy are 0.883 and 0.826. The ROC of the final model and the density plot of the cross-validated predicted probability of belonging to a specific class against the actual class of the samples are shown in the next figures.
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/18504544/162150344-d9ba9b39-dfb1-4ccf-9c62-6421af73c190.png" width="450"/> <img src="https://user-images.githubusercontent.com/18504544/162150368-9b259da5-511b-4d5a-afd8-4c9952586421.png" width="700"/>
+</p>
 
 ## CovidOutcome with Jadbio excluding age
+<p align="center">
+<img src="https://user-images.githubusercontent.com/18504544/162150435-90f5244d-99d6-4741-98e9-3733b784e510.png" width="850"/>
+</p>
 
 The training set includes 5271 severe and 5271 mild samples, with 251 mutations as the features. 
 
@@ -61,9 +78,21 @@ Statistically Equivalent Signature (SES) algorithm (with hyper-parameters: maxK 
 
 Ridge Logistic Regression (with penalty hyper-parameter lambda = 1.0) is used for prediction. The target of the prediction is the cohort (mild or severe) of the sample, 1 meaning severe 0 meaning mild. The relative strength of the predictors based on the logistic model is shown in the following figure.
 
-The bootstrap-corrected cross-validated mean estimate of the AUC and accuracy are 0.790 and 0.714. The ROC AUC of the final model and the density plot of the cross-validated predicted probability of belonging to a specific class against the actual class of the samples are shown in the next figures.
+<p align="center">
+<img src="https://user-images.githubusercontent.com/18504544/162152606-3e125fdc-9f09-43b1-8ef0-fae6d8d08fc7.png" width="1000"/>
+</p>
+
+The bootstrap-corrected cross-validated mean estimate of the AUC and accuracy are 0.790 and 0.714. The ROC of the final model and the density plot of the cross-validated predicted probability of belonging to a specific class against the actual class of the samples are shown in the next figures.
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/18504544/162152761-e7d3cc31-d650-4c14-9649-e6d037263c28.png" width="450"/> <img src="https://user-images.githubusercontent.com/18504544/162150509-c1b9c469-225d-401d-a85c-bc2b596e7b66.png" width="700"/>
+</p>
 
 # Prediction pipeline
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/18504544/162150081-0da00c38-db84-4371-adc6-4be899e0e2ed.jpeg" width="500"/>
+</p>
 
 The prediction pipeline uses the same quality check and mutation detection steps as the training pipeline on the input sequences.
 
