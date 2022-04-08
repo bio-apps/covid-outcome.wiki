@@ -1,5 +1,3 @@
-# Welcome to CovidOutcome documentation!
-
 # Setup
 
 Configurations are in data/Config.yml. The following values should be changed based on where are the needed programs on the system:
