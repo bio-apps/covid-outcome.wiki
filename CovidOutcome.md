@@ -1,5 +1,3 @@
-# Welcome to the CovidOutcome wiki!
-
 # Overview
 [CovidOutcome](https://covidoutcome.bio-ml.com) is a SARS-CoV-2 mutation identification pipeline and a corresponding machine learning tool that is capable of predicting the outcome of the disease using the genome information and the age of a given patient.
 
