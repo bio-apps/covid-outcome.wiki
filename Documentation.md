@@ -1,17 +1,39 @@
-- [Setup](#setup)
-- [Functions](#functions)
-  * [add_new_session](#add-new-session)
-  * [check_input_sequences](#check-input-sequences)
-  * [mutation_calling_procedure](#mutation-calling-procedure)
-  * [adding_age_information](#adding-age-information)
-  * [evaluate_ml_model](#evaluate-ml-model)
-- [Example](#example)
-- [Outputs](#outputs)
-  * [ML Table](#ml-table)
-  * [Sequence Table](#sequence-table)
-  * [Mutation Table](#mutation-table)
+# Table of content
 
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
+# Overview
+[CovidOutcome](https://covidoutcome.bio-ml.com) is a SARS-CoV-2 mutation identification pipeline and a corresponding machine learning tool that is capable of predicting the outcome of the disease using the genome information and the age of a given patient.
+
+# Installation
+The covidoutcome is available as a standalone version as well web application. Currently we provide the CovidOutcome via the conda package manager and as a simple python program. 
+
+## Install with conda
+Clone the repository and install the dependencies using the conda package manager.
+
+```
+git clone https://github.com/bio-apps/covid-outcome.git
+cd covid-outcome
+conda env create -f environment_cov_env.yml
+conda activate cov_env
+```
+Basic usage:
+```
+usage: covidoutcome.py input output
+ ```
+``` input ``` = the covid sequences in fasta format
+
+``` output ``` = the output directory
+ 
+ For detailed descrition about the outputs, please see the [documentation](https://github.com/bio-apps/covid-outcome/wiki/Documentation). 
+ 
+ 
+ Using the provided example data and configuration:
+ ```
+ covid-outcome/bin/covidoutcome.py --config covid-outcome/data/PipelineConfig.yml \
+  covid-server-app/data/test_data/samples_for_prediction_viz.fasta ./outcome
+```
+
 
 
 
@@ -228,3 +250,12 @@ The output Mutation Table contains information about the annotated mutations tha
 * **Protein Name:** Name of the affected protein.
 * **Sequence ID:** Unique sequence ID given by CovidOutcome pipeline.
 * **User Sequence ID:** Sequence ID given by the user input
+
+# Citation
+
+Please kindly cite our papers to support further development:
+```
+[1]    Nagy, Á., Ligeti, B., Szebeni, J., Pongor, S., & Gyrffy, B. (2021).
+       COVIDOUTCOME—estimating COVID severity based on mutation signatures in 
+       the SARS-CoV-2 genome. Database, 2021. 
+```
