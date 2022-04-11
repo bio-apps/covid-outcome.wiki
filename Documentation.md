@@ -58,9 +58,11 @@ The input arguments for the standalone version is the followings
 **Arguments:**
 
 
+**positional arguments:**
 * `input:` SARS-CoV2 sequences in fasta format.
 * `output:` Output folders
 
+***optional arguments***
 * `output:` Output folders 
 
 ### Input file
