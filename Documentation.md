@@ -22,7 +22,7 @@
 [CovidOutcome](https://covidoutcome.bio-ml.com) is a SARS-CoV-2 mutation identification pipeline and a corresponding machine learning tool that is capable of predicting the outcome of the disease using the genome information and the age of a given patient.
 
 # Installation
-The covidoutcome is available as a standalone version as well web application. Currently we provide the CovidOutcome via the conda package manager and as a simple python program. 
+The covidoutcome is available as a standalone version and as a web application as well. Currently we provide the CovidOutcome via the conda package manager and as a simple python program. 
 
 ## Install with conda
 Clone the repository and install the dependencies using the conda package manager.
@@ -41,7 +41,7 @@ usage: covidoutcome.py input output
 
 ``` output ``` = the output directory
  
- For detailed descrition about the outputs, please see the [documentation](https://github.com/bio-apps/covid-outcome/wiki/Documentation). 
+ For a detailed description of the outputs, please see the [documentation](https://github.com/bio-apps/covid-outcome/wiki/Documentation). 
  
  
  Using the provided example data and configuration:
@@ -51,8 +51,8 @@ usage: covidoutcome.py input output
 ```
 
 # Requirements
-The CovidOutcome uses 3 external softwares snpEFF, MAFFT and MUMmer. These softwares should be available in ```PATH```. Currently it is provided by bio-conda. If you use the package directly, not via conda or docker then either install these softwares separately and add to ```PATH``` and modify the configuration file if needed.
-The memory and cpu requirements heavily depends on the input size. If you need prediction or mutation calling for large set of sequences (N>50000) we recommend to create multiple batch with size of 1000 or 10000 depending the available resources. 
+The CovidOutcome uses 3 external softwares: snpEFF, MAFFT and MUMmer. These softwares should be available in ```PATH```. Currently it is provided by bio-conda. If you use the package directly, not via conda or docker, then install these softwares separately and add to ```PATH``` and modify the configuration file if needed.
+The memory and cpu requirements heavily depend on the input size. If you need prediction or mutation calling for large set of sequences (N>50000) we recommend to create multiple batch with size of 1000 or 10000 depending on the available resources. 
 
 
 # Pipeline
@@ -63,20 +63,20 @@ The CovidOutcome pipeline performs the following steps:
   * Mutation calling and annotation: identify the mutations in the sequences
   * Prediction of severity: based on the mutation profiles it predicts the expected outcomes.
 
-The input is covid sequences and outputs are followings:
+The input is the covid sequences and the outputs are the following:
   * high quality sequences (in fasta)
-  * Idenfintifed and annotated mutations in VCF format
-  * Predicted outcomes for each sequences (tsv)
+  * identified and annotated mutations in VCF format
+  * predicted outcomes for each sequences (tsv)
 
-Generally the configuration options, such as the number of cpu cores use for the analysis are stored in the configation file. 
-The input arguments for the standalone version is the followings 
+Generally, the configuration options such as the number of cpu cores used for the analysis are stored in the configuration file. 
+The input arguments for the standalone version are the following:
 
 **Arguments:**
 
 
 **positional arguments:**
 * `input:` SARS-CoV2 sequences in fasta format.
-* `output:` Output folders
+* `output:` output folders
 
 ***optional arguments***
 * `config_file:` Path to the configuration file.
@@ -86,7 +86,7 @@ The input arguments for the standalone version is the followings
 The input should be in concatenated fasta format. 
 
 ### Output
-The output files are stored in user defined folder. For each run and calculation a virtually unique id is assigned (uuid4). This unique id is the prefix of the output files. The sequences also get a new id, which is guaranteed to be unique and can be used as primary keys in subsequent analysis.  
+The output files are stored in the user defined folder. For each run and calculation a virtually unique id is assigned (uuid4). This unique id is the prefix of the output files. The sequences also get a new id, which is guaranteed to be unique and can be used as primary keys in subsequent analysis.  
 
 ### Configuration file
 Configurations are in data/Config.yml. The following values should be changed based on where are the needed programs on the system:
@@ -109,15 +109,12 @@ The default prerequisites:
 
 If the IDs of the records in the fasta file are not unique, unique IDs are generated for each sequence.
 
-The congruence score is calculated based on a Mummer alignment of the sequences to the reference genome. The congurence score is calulated as 1 - (D + F) / l, where D is the number of different nucleotides from the reference, F is how many more bases the sequence has than the reference and l is the length of the reference.
-
-
-
+The congruence score is calculated based on a Mummer alignment of the sequences to the reference genome. The congruence score is calculated as 1 - (D + F) / l, where D is the number of different nucleotides from the reference, F is how many more bases the sequence has than the reference and l is the length of the reference.
 
 
 # Outputs
 
-CouvidOutcome outputs the results in table format. The column descriptions of the result tables are shown below.
+CovidOutcome outputs the results in table format. The column descriptions of the result tables are shown below.
 
 ## ML Table
 
@@ -125,8 +122,8 @@ The output ML Table contains information about the prediction for each sample. T
 
 * **User ID:** Sequence ID given by the user input.
 * **Age:** Age information if it is given by the user.
-* **Mild Prediction Score:** Probability whether the outcome is mild.
-* **Prediction Score:** Probability whether the outcome is severe.
+* **Mild Prediction Score:** Probability of whether the outcome is mild.
+* **Prediction Score:** Probability of whether the outcome is severe.
 * **Applied Model Type:** Type of model used for prediction. 
   * deep_model_with_age: Deep Learning model, including age.
   * deep_model_without_age Deep Learning model, excluding age.
@@ -143,7 +140,7 @@ The output ML Table contains information about the prediction for each sample. T
 ## Sequence Table
 
 The output Sequence Table contains information about the quality control of the input sequences.
-It runs MAFFT to align the sequences in the fasta file with the reference sequence (hCoV-19/Wuhan/WIV04/2019). Based on the alignment, SNV-s and indels are called for each sample, then subsequent mutations are grouped together. Large insertions and deletions at beginning and at the end of the genome are filtered out, and an aggregated mutation table is generated.
+It runs MAFFT to align the sequences in the fasta file with the reference sequence (hCoV-19/Wuhan/WIV04/2019). Based on the alignment, SNV-s and indels are called for each sample, then subsequent mutations are grouped together. Large insertions and deletions at the beginning and at the end of the genome are filtered out, and an aggregated mutation table is generated.
 
 The aggregated mutation table is converted to VCF format, and it is annotated with SNPEff based on the reference genome (NC_045512.2). The annotations are converted to standard mutation form:
 
@@ -155,7 +152,7 @@ The aggregated mutation table is converted to VCF format, and it is annotated wi
 * **Ids:** OK, if Sequence ID is given.
 * **Uppercase:** OK, if the sequence is changed to uppercase characters.
 * **Sequence Length:** OK, if the sequence length is appropriate (default: 0-35000).
-* **ACTG Proportion:** OK, if the ratio ACTG characters in the sequence is high .óenough (default: 0.95).
+* **ACTG Proportion:** OK, if the ratio ACTG characters in the sequence is high enough (default: 0.95).
 * **GC Content:** OK, if the GC content of the sequence is appropriate (default: 0-100).
 * **Congruence:** OK, if the congruence score of the sequence is high enough (default: 0.75). 
 * **Summary:** OK, if all checks are OK.
@@ -167,7 +164,7 @@ The output Mutation Table contains information about the annotated mutations tha
 * in case of coding regions: {protein name}_{mutation in HGVS format}
 * in case of UTR regions: {protein name before}-{protein name after}_n.{mutation in HGVS format}
 
-* **#CDS Position / Length:** Position and number of coding bases (one based includes START and STOP codons).
+* **#CDS Position / Length:** Position and number of coding bases (one base includes START and STOP codons).
 * **Distance to feature:** All items in this field are options, so the field could be empty.
 * **Up/Downstream:** Distance to first / last codon
 * **Intergenic:** Distance to closest gene
@@ -198,9 +195,26 @@ The output Mutation Table contains information about the annotated mutations tha
 
 # Citation
 
-Please kindly cite our papers to support further development:
+Please kindly cite our paper to support further development:
+
 ```
-[1]    Nagy, Á., Ligeti, B., Szebeni, J., Pongor, S., & Gyrffy, B. (2021).
-       COVIDOUTCOME—estimating COVID severity based on mutation signatures in 
-       the SARS-CoV-2 genome. Database, 2021. 
+[1]    Ádám Nagy, Balázs Ligeti, János Szebeni, Sándor Pongor, Balázs Győrffy, COVIDOUTCOME—estimating 
+       COVID severity based on mutation signatures in the SARS-CoV-2 genome, Database, Volume 2021,
+       2021, baab020, https://doi.org/10.1093/database/baab020
+```
+
+```
+@article{10.1093/database/baab020,
+    author = {Nagy, Ádám and Ligeti, Balázs and Szebeni, János and Pongor, Sándor and Győrffy, Balázs},
+    title = "{COVIDOUTCOME—estimating COVID severity based on mutation signatures in the SARS-CoV-2 genome}",
+    journal = {Database},
+    volume = {2021},
+    year = {2021},
+    month = {06},
+    issn = {1758-0463},
+    doi = {10.1093/database/baab020},
+    url = {https://doi.org/10.1093/database/baab020},
+    note = {baab020},
+    eprint = {https://academic.oup.com/database/article-pdf/doi/10.1093/database/baab020/38828465/baab020.pdf},
+}
 ```
