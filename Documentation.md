@@ -1,3 +1,20 @@
+- [Setup](#setup)
+- [Functions](#functions)
+  * [add_new_session](#add-new-session)
+  * [check_input_sequences](#check-input-sequences)
+  * [mutation_calling_procedure](#mutation-calling-procedure)
+  * [adding_age_information](#adding-age-information)
+  * [evaluate_ml_model](#evaluate-ml-model)
+- [Example](#example)
+- [Outputs](#outputs)
+  * [ML Table](#ml-table)
+  * [Sequence Table](#sequence-table)
+  * [Mutation Table](#mutation-table)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
+
 # Setup
 
 Configurations are in data/Config.yml. The following values should be changed based on where are the needed programs on the system:
