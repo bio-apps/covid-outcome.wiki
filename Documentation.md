@@ -67,8 +67,10 @@ The input arguments for the standalone version is the followings
 * `age:` File containing the age information for the provided sequences. Accepted file types: txt, tsv, csv, xlsx, xls.   
 
 ### Input file
+The input should be in concatenated fasta format. 
 
 ### Output
+The output files are stored in user defined folder. For each run and calculation a virtually unique id is assigned (uuid4). This unique id is the prefix of the output files. The sequences also get a new id, which is guaranteed to be unique and can be used as primary keys in subsequent analysis.  
 
 ### Configuration file
 Configurations are in data/Config.yml. The following values should be changed based on where are the needed programs on the system:
@@ -77,12 +79,16 @@ Configurations are in data/Config.yml. The following values should be changed ba
 * MutationCalling / snp_eff_command
 * MachineLearning / jadbio_executor
 
+### Age
+Inclulidng the patient age into the ML analysis significantly increases the prediction accuracy and performance. The age information should be provided as a separate file, in which each line contains a valid number in the same order as the sequences follow each other in the input sequence file. The accepted formats are: csv, tsv, txt, xls, xlsx. The recommended encoding for the txt files is UTF8. 
+
 
 The default prerequisites:
 
-* Maximum number of sequences in the file: 100
+* Maximum number of sequences in the file: 10000
 * Minimum number of sequences in the file: 1
-* The length of the sequences: 5-35000 bases
+* The length of the sequences: 25000-35000 bases
+* The expected GC content 
 * The congruence score of the alignment to the reference genome is higher than 0.75.
 
 If the IDs of the records in the fasta file are not unique, unique IDs are generated for each sequence.
