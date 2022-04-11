@@ -41,13 +41,23 @@ The memory and cpu requirements heavily depends on the input size. If you need p
 
 # Pipeline
 
+The CovidOutcome pipeline performs the following steps:
+  * Quality control: Check and validate the input sequence data
+  * Multiple alignment: Performs multiple alignment with provided covid sequences
+  * Mutation calling and annotation: identify the mutations in the sequences
+  * Prediction of severity: based on the mutation profiles it predicts the expected outcomes.
 
+The input is covid sequences and outputs are followings:
+  * high quality sequences (in fasta)
+  * Idenfintifed and annotated mutations in VCF format
+  * Predicted outcomes for each sequences (tsv)
 
-
+Generally the configuration options, such as the number of cpu cores use for the analysis are stored in the configation file. 
+The input arguments for the standalone version is the followings 
 
 **Arguments:**
 
-* `session ID:` unique session ID string
+* `input:` SARS-CoV2 sequences in fasta format. 
 
 ## Input file
 
@@ -61,28 +71,6 @@ Configurations are in data/Config.yml. The following values should be changed ba
 * MachineLearning / jadbio_executor
 
 
-**Arguments:**
-
-* `session ID:` unique session ID string
-
-* `raw_sequence_data:` Sequence data fasta in string
-
-**Returns:**
-
-* Session ID in string.
-
-## check_input_sequences
-
-Filters out the sequences given in the session that do not match the prerequisites.
-
-**Arguments:**
-
-* `input_id:` Session ID
-
-**Returns:**
-
-* Sequence QC table in pandas dataframe.
-
 The default prerequisites:
 
 * Maximum number of sequences in the file: 100
@@ -94,95 +82,9 @@ If the IDs of the records in the fasta file are not unique, unique IDs are gener
 
 The congruence score is calculated based on a Mummer alignment of the sequences to the reference genome. The congurence score is calulated as 1 - (D + F) / l, where D is the number of different nucleotides from the reference, F is how many more bases the sequence has than the reference and l is the length of the reference.
 
-## mutation_calling_procedure
 
-Runs mutation calling for the sequences given in the session.
 
-**Arguments:**
 
-* `input_id:` Session ID
-
-Returns:
-
-* Mutation table in pandas dataframe.
-
-It runs MAFFT to align the sequences in the fasta file with the reference sequence (hCoV-19/Wuhan/WIV04/2019). Based on the alignment, SNV-s and indels are called for each sample, then subsequent mutations are grouped together. Large insertions and deletions at beginning and at the end of the genome are filtered out, and an aggregated mutation table is generated.
-
-The aggregated mutation table is converted to VCF format, and it is annotated with SNPEff based on the reference genome (NC_045512.2). The annotations are converted to standard mutation form:
-
-* in case of coding regions: {protein name}_{mutation in HGVS format}
-* in case of UTR regions: {protein name before}-{protein name after}_n.{mutation in HGVS format}
-
-## adding_age_information
-
-Adding age data for sequences given in the session.
-
-**Arguments:**
-
-* `input_id:` Session ID
-
-* `age_list:` List of integers in order of the sequences given in raw_sequence_data
-
-**Returns:**
-
-* Age table in pandas dataframe. Columns: user_seq_id, sequence_id, age.
-
-## evaluate_ml_model
-
-Predicts outcomes for the sequences given in the session.
-
-**Arguments:**
-
-* `input_id:` Session ID
-
-* `ml_model_type:` ‘automl’ or ‘deep’
-
-**Returns:**
-
-* ML table in pandas dataframe.
-
-Checks whether age data is given for the samples and choses model of the given type that includes age or not includes age. The model's features are selected from the annotated mutations and the model is evaluated on the samples, resulting in a prediction for the disease output.
-
-# Example
-
-After setup, to run CovidOutcome on the provided example sample files, the following code can be run.
-    
-    # Imports
-
-    import os
-    from os.path import join
-    import sys
-
-    # Path setup
-
-    base_path = join(os.getcwd())
-    os.environ['BASEPATH'] = base_path
-    os.environ['COVIDCONFIG'] = join(base_path, "data/Config.yml")
-
-    # Importing CovidOutcome
-
-    sys.path.insert(0,'bin/')
-    from CovidOutcome import *
-
-    # Input files
-
-    fasta_input_file = join(base_path, "data/example/samples.fasta")
-    sequences = open(fasta_input_file).read()
-
-    age_input_file = join(base_path, "data/example/samples.age.txt")
-    with open(age_input_file) as af:
-        age_list = af.readlines()
-    
-    # Running CovidOutcome prediction pipeline
- 
-    session_id = "example"
-    os.makedirs(join(base_path, "results/outcomes", session_id), exist_ok=True)
-
-    add_new_session(session_id, sequences)
-    qc = check_input_sequences(session_id)
-    mutdata = mutation_calling_procedure(session_id)
-    adding_age_information(session_id, age_list)
-    ml_table = evaluate_ml_model(session_id)
 
 # Outputs
 
@@ -190,7 +92,7 @@ CouvidOutcome outputs the results in table format. The column descriptions of th
 
 ## ML Table
 
-The output ML Table contains information about the prediction for each sample.
+The output ML Table contains information about the prediction for each sample. The model's features are selected from the annotated mutations and the model is evaluated on the samples, resulting in a prediction for the disease output. 
 
 * **User ID:** Sequence ID given by the user input.
 * **Age:** Age information if it is given by the user.
@@ -212,6 +114,10 @@ The output ML Table contains information about the prediction for each sample.
 ## Sequence Table
 
 The output Sequence Table contains information about the quality control of the input sequences.
+It runs MAFFT to align the sequences in the fasta file with the reference sequence (hCoV-19/Wuhan/WIV04/2019). Based on the alignment, SNV-s and indels are called for each sample, then subsequent mutations are grouped together. Large insertions and deletions at beginning and at the end of the genome are filtered out, and an aggregated mutation table is generated.
+
+The aggregated mutation table is converted to VCF format, and it is annotated with SNPEff based on the reference genome (NC_045512.2). The annotations are converted to standard mutation form:
+
 
 * **User ID:** Sequence ID given by the user input.
 * **Sequence Length:** Length of the sequence.
@@ -228,6 +134,9 @@ The output Sequence Table contains information about the quality control of the 
 ## Mutation Table
 
 The output Mutation Table contains information about the annotated mutations that were found in the input sequences.
+
+* in case of coding regions: {protein name}_{mutation in HGVS format}
+* in case of UTR regions: {protein name before}-{protein name after}_n.{mutation in HGVS format}
 
 * **#CDS Position / Length:** Position and number of coding bases (one based includes START and STOP codons).
 * **Distance to feature:** All items in this field are options, so the field could be empty.
