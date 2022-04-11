@@ -63,7 +63,8 @@ The input arguments for the standalone version is the followings
 * `output:` Output folders
 
 ***optional arguments***
-* `output:` Output folders 
+* `config_file:` Path to the configuration file.
+* `age:` File containing the age information for the provided sequences. Accepted file types: txt, tsv, csv, xlsx, xls.   
 
 ### Input file
 
