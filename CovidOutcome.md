@@ -13,23 +13,23 @@ It also provides a prediction pipeline, where one can predict the outcome of the
 </p>
 
 ## Data
-The SARS-CoV-2 samples are downloaded from the GISAID database. The samples that have patient status information and uploaded between 01/01/2020 and 12/31/2021 to the database are used in the train set generation. Patient status are mapped to severe and mild values, severe and deceased patient statuses are mapped to severe, non-hospitalized and asymptomous samples are mapped to mild. Samples with hospitalized or other patient statuses are filtered out, as well as samples with invalid patient age or non-human host.
+The SARS-CoV-2 samples are downloaded from the GISAID database. The samples that have patient status information and were uploaded to the database between 01/01/2020 and 12/31/2021 are used in the train set generation. Patient statuses are mapped to severe and mild values; severe and deceased patient statuses are mapped to severe, non-hospitalized and asymptomatic samples are mapped to mild. Samples with hospitalized or other patient statuses are filtered out, as well as samples with invalid patient age or non-human host.
 
 The NCBI SARS-CoV-2  (hCoV-19/Wuhan/WIV04/2019) genome was used as a reference genome in the quality control and the mutation detection part of the pipeline. The annotations were found by SNPEff with reference id NC_045512.2.
 
 ## Quality check
 
-The sequence IDs are replaced with unique IDs. Sequences, that do not match the following prerequisites were filtered out:
+The sequence IDs are replaced with unique IDs. Sequences that do not match the following prerequisites were filtered out:
 
 * The length of the sequences: 5-35000 bases.
 * The ACGT ratio of the sequences is higher than 0.95.
 * The congruence score of the alignment to the reference genome is higher than 0.75.
 
-The congruence score is calculated based on a Mummer alignment of the sequences to the reference genome. The congruence score is calculated as 1 - (D + F) / l, where D is the number of different nucleotides from the reference, F is how many more bases the sequence has than the reference and l is the length of the reference.
+The congruence score is calculated based on a Mummer alignment of the sequences to the reference genome. The congruence score is calculated as 1 - (D + F) / l, where D is the number of different nucleotides from the reference, F is how many more bases the sequence has than the reference, and l is the length of the reference.
 
 ## Mutation detection
 
-The mutation calling starts with running MAFFT to align the sequences in the fasta files with the reference sequence. Based on the alignment, SNV-s and indels are called for each sample, then subsequent mutations are grouped together. Large insertions and deletions at beginning and at the end of the genome are filtered out, and an aggregated mutation table is generated.
+The mutation calling starts with running MAFFT to align the sequences in the fasta files with the reference sequence. Based on the alignment, SNV-s and indels are called for each sample, then subsequent mutations are grouped together. Large insertions and deletions at the beginning and at the end of the genome are filtered out, and an aggregated mutation table is generated.
 
 The aggregated mutation table is converted to VCF format, and it is annotated with SNPEff based on the reference genome. The annotations are converted to standard mutation form:
 
@@ -47,17 +47,17 @@ The synonym and rare mutations - that appeared less than 10% of the severe sampl
 
 The training set includes 5892 severe and 5892 mild samples, with 251 mutations and the age of the patient as the features.
 
-The training data is stratified on the collection date of the sample, meaning for each severe sample a mild sample is chosen to the training set that is collected in the same quarter as the severe sample.
+The training data is stratified on the collection date of the sample, meaning that for each severe sample a mild sample is chosen to the training set that is collected in the same quarter as the severe sample.
 
 Statistically Equivalent Signature (SES) algorithm (with hyper-parameters: maxK = 2, alpha = 0.05 and budget = 3 * nvars) is used for feature selection. The number of selected features is 25.
 
-Ridge Logistic Regression (with penalty hyper-parameter lambda = 1.0) is used for prediction. The target of the prediction is the cohort (mild or severe) of the sample, 1 meaning severe 0 meaning mild. The relative strength of the predictors based on the logistic model is shown in the following figure.
+Ridge Logistic Regression (with penalty hyper-parameter lambda = 1.0) is used for prediction. The target of the prediction is the cohort (mild or severe) of the sample, 1 meaning severe, 0 meaning mild. The relative strength of the predictors based on the logistic model is shown in the following figure.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/18504544/162150280-80a3f82f-4e5d-49ec-a8fb-92faf411e03b.png" width="1000"/>
 </p>
 
-The bootstrap-corrected cross-validated mean estimate of the AUC and accuracy are 0.883 and 0.826. The ROC of the final model and the density plot of the cross-validated predicted probability of belonging to a specific class against the actual class of the samples are shown in the next figures.
+The bootstrap-corrected cross-validated mean estimate of the AUC and accuracy are 0.883 and 0.826, respectively. The ROC of the final model and the density plot of the cross-validated predicted probability of belonging to a specific class against the actual class of the samples are shown in the next figures.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/18504544/162150344-d9ba9b39-dfb1-4ccf-9c62-6421af73c190.png" width="450"/> <img src="https://user-images.githubusercontent.com/18504544/162150368-9b259da5-511b-4d5a-afd8-4c9952586421.png" width="700"/>
@@ -94,8 +94,8 @@ The bootstrap-corrected cross-validated mean estimate of the AUC and accuracy ar
 
 The prediction pipeline uses the same quality check and mutation detection steps as the training pipeline on the input sequences.
 
-If age data is added, ‘CovidOutcome with Jadbio including age’ model, if not ‘CovidOutcome with Jadbio excluding age’ model is used on the detected mutations resulting a prediction value for each sample.
-
+If age data is added, ‘CovidOutcome with Jadbio including age’ model, if not, ‘CovidOutcome with Jadbio excluding age’ model is used on the detected mutations resulting a prediction value for each sample.
+ 
 The prediction values are classified as the following:
 
 * 0-0.2 high confidence mild
@@ -106,11 +106,11 @@ The prediction values are classified as the following:
 
 # Limitations
 
-As many studies showed from the start of the covid-19 pandemic, the main factor of the outcome of the disease is the age of the patient. We trained on data that included the patient’s age as well as on data that was stratified to age groups. We found that excluding age from the data, the models reached significantly lower performance (accuracy of 0.826 versus 0.714). This shows that the mutations present in the virus affects much less the outcome than the patient's age.
+As many studies showed from the start of the covid-19 pandemic, the main factor of the outcome of the disease is the age of the patient. We trained on data that included the patient’s age as well as on data that was stratified to age groups. We found that excluding age from the data, the models reached significantly lower performance (accuracy of 0.826 versus 0.714). This shows that the mutations present in the virus affects the outcome much less than the patient's age.
 
 Analyzing the metadata of the samples, we found that the ratio of severe samples of all samples are highly variable over the countries. For example, the ratio of severe samples is much lower in France (0.004) than in Italy (0.1112) in the studied samples. The models have found some mutations that are mostly prevalent in countries that’s severe ratio is significantly different than the average (0.0895), for example, NSP2 K81N or NS3a P104dup. We can not conclude whether these mutations play a role in the disease outcome or not.
 
-As any machine learning technique, our models are also limited to the data they were trained on. They can predict on newer data only with limitations. They can not foresee new mutations and variants. This is a great drawback considering the reported mutability of SARS-Cov-2. Frequently updating the models with the inclusion of new samples could resolve this problem at least partly.
+As any other machine learning technique, our models are also limited to the data they were trained on. They can predict on newer data only with limitations. They can not foresee new mutations and variants. This is a great drawback considering the reported mutability of SARS-Cov-2. Frequently updating the models with the inclusion of new samples could resolve this problem at least partly.
 
 # Citation
 
