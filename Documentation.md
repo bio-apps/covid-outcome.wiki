@@ -1,5 +1,21 @@
 # Table of content
 
+- [Overview](#overview)
+- [Installation](#installation)
+  * [Install with conda](#install-with-conda)
+- [Requirements](#requirements)
+- [Pipeline](#pipeline)
+    + [Input file](#input-file)
+    + [Output](#output)
+    + [Configuration file](#configuration-file)
+    + [Age](#age)
+- [Outputs](#outputs)
+  * [ML Table](#ml-table)
+  * [Sequence Table](#sequence-table)
+  * [Mutation Table](#mutation-table)
+- [Citation](#citation)
+
+
 
 
 # Overview
