@@ -57,13 +57,17 @@ The input arguments for the standalone version is the followings
 
 **Arguments:**
 
-* `input:` SARS-CoV2 sequences in fasta format. 
 
-## Input file
+* `input:` SARS-CoV2 sequences in fasta format.
+* `output:` Output folders
 
-## Output
+* `output:` Output folders 
 
-## Configuration file
+### Input file
+
+### Output
+
+### Configuration file
 Configurations are in data/Config.yml. The following values should be changed based on where are the needed programs on the system:
 * InputQC / CongruenceQC / MummerPath
 * MulipleAlignment / MAFFTPath
