@@ -34,25 +34,32 @@ usage: covidoutcome.py input output
   covid-server-app/data/test_data/samples_for_prediction_viz.fasta ./outcome
 ```
 
+# Requirements
+The CovidOutcome uses 3 external softwares snpEFF, MAFFT and MUMmer. These softwares should be available in ```PATH```. Currently it is provided by bio-conda. If you use the package directly, not via conda or docker then either install these softwares separately and add to ```PATH``` and modify the configuration file if needed.
+The memory and cpu requirements heavily depends on the input size. If you need prediction or mutation calling for large set of sequences (N>50000) we recommend to create multiple batch with size of 1000 or 10000 depending the available resources. 
+
+
+# Pipeline
 
 
 
-# Setup
 
+
+**Arguments:**
+
+* `session ID:` unique session ID string
+
+## Input file
+
+## Output
+
+## Configuration file
 Configurations are in data/Config.yml. The following values should be changed based on where are the needed programs on the system:
 * InputQC / CongruenceQC / MummerPath
 * MulipleAlignment / MAFFTPath
 * MutationCalling / snp_eff_command
 * MachineLearning / jadbio_executor
 
-
-# Functions
-
-CovidOutcome pipeline can be run by the following functions. 
-
-## add_new_session
-
-Adds a new session with the given ID and input sequence data.
 
 **Arguments:**
 
