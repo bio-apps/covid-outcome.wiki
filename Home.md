@@ -1,5 +1,5 @@
-# Welcome to the CovidOutcome!
+# Welcome to the CovidOutcome2!
 
-What does CovidOutcome do? Check [CovidOutcome](https://github.com/bio-apps/covid-outcome/wiki/CovidOutcome) wiki!
+What does CovidOutcome2 do? Check [CovidOutcome2](https://github.com/bio-apps/covid-outcome/wiki/CovidOutcome) wiki!
 
-How to use CovidOutcome? Check the [documentation](https://github.com/bio-apps/covid-outcome/wiki/Documentation)!
+How to use CovidOutcome2? Check the [documentation](https://github.com/bio-apps/covid-outcome/wiki/Documentation)!
