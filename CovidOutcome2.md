@@ -1,5 +1,5 @@
 # Overview
-[CovidOutcome](https://covidoutcome.bio-ml.com) is a SARS-CoV-2 mutation identification pipeline and a corresponding machine learning tool that is capable of predicting the outcome of the disease using the genome information and the age of a given patient.
+[CovidOutcome2](https://covidoutcome.bio-ml.com) is a SARS-CoV-2 mutation identification pipeline and a corresponding machine learning tool that is capable of predicting the outcome of the disease using the genome information and the age of a given patient.
 
 Our research goal was to apply state-of-the-art machine learning techniques to reveal and predict such possible links between the mutation status and the outcome. 
 
@@ -155,7 +155,7 @@ The estimated model performances (Area under ROC and prediction accuracy) using 
 
 The prediction pipeline uses the same quality check and mutation detection steps as the training pipeline on the input sequences.
 
-If age data is added, ‘CovidOutcome with Jadbio including age’ model, if not, ‘CovidOutcome with Jadbio excluding age’ model is used on the detected mutations resulting a prediction value for each sample.
+If age data is added, ‘CovidOutcome including age’ model, if not, ‘CovidOutcome excluding age’ model is used on the detected mutations resulting a prediction value for each sample.
  
 The prediction values are classified as the following:
 
