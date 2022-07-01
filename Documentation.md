@@ -19,10 +19,10 @@
 
 
 # Overview
-[CovidOutcome](https://covidoutcome.bio-ml.com) is a SARS-CoV-2 mutation identification pipeline and a corresponding machine learning tool that is capable of predicting the outcome of the disease using the genome information and the age of a given patient.
+[CovidOutcome2](https://covidoutcome.bio-ml.com) is a SARS-CoV-2 mutation identification pipeline and a corresponding machine learning tool that is capable of predicting the outcome of the disease using the genome information and the age of a given patient.
 
 # Installation
-The covidoutcome is available as a standalone version and as a web application as well. Currently we provide the CovidOutcome via the conda package manager and as a simple python program. 
+CovidOutcome2 is available as a standalone version and as a web application as well. Currently we provide the CovidOutcome2 via the conda package manager and as a simple python program. 
 
 ## Install with conda
 Clone the repository and install the dependencies using the conda package manager.
@@ -51,13 +51,13 @@ usage: covidoutcome.py input output
 ```
 
 # Requirements
-The CovidOutcome uses 3 external softwares: snpEFF, MAFFT and MUMmer. These softwares should be available in ```PATH```. Currently it is provided by bio-conda. If you use the package directly, not via conda or docker, then install these softwares separately and add to ```PATH``` and modify the configuration file if needed.
+The CovidOutcome2 uses 3 external softwares: snpEFF, MAFFT and MUMmer. These softwares should be available in ```PATH```. Currently it is provided by bio-conda. If you use the package directly, not via conda or docker, then install these softwares separately and add to ```PATH``` and modify the configuration file if needed.
 The memory and cpu requirements heavily depend on the input size. If you need prediction or mutation calling for large set of sequences (N>50000) we recommend to create multiple batch with size of 1000 or 10000 depending on the available resources. 
 
 
 # Pipeline
 
-The CovidOutcome pipeline performs the following steps:
+The CovidOutcome2 pipeline performs the following steps:
   * Quality control: Check and validate the input sequence data
   * Multiple alignment: Performs multiple alignment with provided covid sequences
   * Mutation calling and annotation: identify the mutations in the sequences
@@ -114,7 +114,7 @@ The congruence score is calculated based on a Mummer alignment of the sequences 
 
 # Outputs
 
-CovidOutcome outputs the results in table format. The column descriptions of the result tables are shown below.
+CovidOutcome2 outputs the results in table format. The column descriptions of the result tables are shown below.
 
 ## ML Table
 
@@ -148,7 +148,7 @@ The aggregated mutation table is converted to VCF format, and it is annotated wi
 * **User ID:** Sequence ID given by the user input.
 * **Sequence Length:** Length of the sequence.
 * **Sequence Header:** Fasta header of the sequence.
-* **Sequence ID:** Unique sequence ID given by CovidOutcome pipeline.
+* **Sequence ID:** Unique sequence ID given by CovidOutcome2 pipeline.
 * **Ids:** OK, if Sequence ID is given.
 * **Uppercase:** OK, if the sequence is changed to uppercase characters.
 * **Sequence Length:** OK, if the sequence length is appropriate (default: 0-35000).
@@ -190,7 +190,7 @@ The output Mutation Table contains information about the annotated mutations tha
   * in case of UTR regions: {protein name before}-{protein name after}_n.{mutation in HGVS format}
 * **Note:** Note.
 * **Protein Name:** Name of the affected protein.
-* **Sequence ID:** Unique sequence ID given by CovidOutcome pipeline.
+* **Sequence ID:** Unique sequence ID given by CovidOutcome2 pipeline.
 * **User Sequence ID:** Sequence ID given by the user input
 
 # Citation
