@@ -57,7 +57,7 @@ Ridge Logistic Regression (with penalty hyper-parameter lambda = 1.0) is used fo
 <img src="https://user-images.githubusercontent.com/18504544/162150280-80a3f82f-4e5d-49ec-a8fb-92faf411e03b.png" width="1000"/>
 </p>
 
-The bootstrap-corrected cross-validated mean estimate of the AUC and accuracy are 0.883 and 0.826, respectively. The ROC of the final model and the density plot of the cross-validated predicted probability of belonging to a specific class against the actual class of the samples are shown in the next figures.
+The ROC of the final model and the density plot of the cross-validated predicted probability of belonging to a specific class against the actual class of the samples are shown in the next figures.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/18504544/162150344-d9ba9b39-dfb1-4ccf-9c62-6421af73c190.png" width="450"/> <img src="https://user-images.githubusercontent.com/18504544/162150368-9b259da5-511b-4d5a-afd8-4c9952586421.png" width="700"/>
@@ -80,11 +80,72 @@ Ridge Logistic Regression (with penalty hyper-parameter lambda = 1.0) is used fo
 <img src="https://user-images.githubusercontent.com/18504544/162152606-3e125fdc-9f09-43b1-8ef0-fae6d8d08fc7.png" width="1000"/>
 </p>
 
-The bootstrap-corrected cross-validated mean estimate of the AUC and accuracy are 0.790 and 0.714. The ROC of the final model and the density plot of the cross-validated predicted probability of belonging to a specific class against the actual class of the samples are shown in the next figures.
+The ROC of the final model and the density plot of the cross-validated predicted probability of belonging to a specific class against the actual class of the samples are shown in the next figures.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/18504544/162152761-e7d3cc31-d650-4c14-9649-e6d037263c28.png" width="450"/> <img src="https://user-images.githubusercontent.com/18504544/162150509-c1b9c469-225d-401d-a85c-bc2b596e7b66.png" width="700"/>
 </p>
+
+## Model: CovidOutcome with deep learning including age
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/18504544/176853744-2c572ecd-a3af-47bc-b4de-e6e58bbbb7d0.jpeg" width="850"/>
+</p>
+
+The training set includes 5892 severe and 5892 mild samples, with 251 mutations and the age of the patient as the features.
+
+The training data is stratified on the collection date of the sample, meaning that for each severe sample a mild sample is chosen to the training set that is collected in the same quarter as the severe sample.
+
+We applied a fully connected, multilayer neural network consisting of 7 layers of linear layers with ReLU activation functions. For each sample <i> i</i> the output of the <i> j+1</i> layer <i> h<sub>i</sub><sup>(j+1)</sup></i> is defined as a nonlinear function of the output of the <i>j</i>-th layer as <i> h<sub>i</sub><sup>(j+1)</sup> = Relu(Linear(h<sub>i</sub><sup>(j)</sup>)</I>, where <i> Linear(h<sub>i</sub><sup>(j)</sup>)</i> is the linear function defined as: <i> W<sup>(j)</sup> x h<sub>i</sub><sup>(j)</sup> + b<sub>i</sub><sup>(j)</sup></I>, and Relu is the rectified linear activation function, <i>W<sup>(j)</sup></i> is the input weights of the neuron, and b<sup>(j)</sup> is the bias vector. The number of neurons in each layer was &#123;251, 256, 256, 256, 128, 64, 32&#125;. The models were trained with batch size 128, via 500 epoch, binary cross entropy with logit loss, were optimized with Adam optimizer and were implemented using PyTorch library.
+
+## Model: Model: CovidOutcome with deep learning excluding age
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/18504544/176853609-674b7625-b6f8-4145-96c0-24d23cdff10e.jpeg" width="850"/>
+</p>
+
+The training set includes 5271 severe and 5271 mild samples, with 251 mutations as the features.
+
+The training data is stratified on the collection date of the sample and the age category of the patient (0-39, 40-49, 50-59, 60-69, 70-79, 80-89, 90-), meaning for each severe sample a mild sample is chosen to the training set that is collected in the same quarter and from the same age category as the severe sample.
+
+We applied a fully connected, multilayer neural network consisting of 7 layers of linear layers with ReLU activation functions. For each sample <i> i</i> the output of the <i> j+1</i> layer <i> h<sub>i</sub><sup>(j+1)</sup></i> is defined as a nonlinear function of the output of the <i>j</i>-th layer as <i> h<sub>i</sub><sup>(j+1)</sup> = Relu(Linear(h<sub>i</sub><sup>(j)</sup>)</I>, where <i> Linear(h<sub>i</sub><sup>(j)</sup>)</i> is the linear function defined as: <i> W<sup>(j)</sup> x h<sub>i</sub><sup>(j)</sup> + b<sub>i</sub><sup>(j)</sup></I>, and Relu is the rectified linear activation function, <i>W<sup>(j)</sup></i> is the input weights of the neuron, and b<sup>(j)</sup> is the bias vector. The number of neurons in each layer was &#123;251, 256, 256, 256, 128, 64, 32&#125;. The models were trained with batch size 128, via 500 epoch, binary cross entropy with logit loss, were optimized with Adam optimizer and were implemented using PyTorch library.
+
+# Comparison of the models
+
+The estimated model performances (Area under ROC and prediction accuracy) using 10-repeated 10 fold cross validation are shown in the following table.
+              </p>
+              <table>
+                <tr>
+                  <td>Model</td>
+                  <td>Algorithms</td>
+                  <td>AUC</td>
+                  <td>Accuracy</td>
+                </tr>
+                <tr>
+                  <td>CovidOutcome with Jadbio including age</td>
+                  <td>Statistically Equivalent Signature / Ridge Logistic Regression</td>
+                  <td>0.88</td>
+                  <td>0.81</td>
+                </tr>
+                <tr>
+                  <td>CovidOutcome with Jadbio excluding age</td>
+                  <td>Statistically Equivalent Signature / Ridge Logistic Regression</td>
+                  <td>0.75</td>
+                  <td>0.67</td>
+                </tr>
+                <tr>
+                  <td>CovidOutcome with deepl learning including age</td>
+                  <td>Fully connected, multilayer neural network</td>
+                  <td>0.89</td>
+                  <td>0.82</td>
+                </tr>
+                <tr>
+                  <td>CovidOutcome with deepl learning excluding age</td>
+                  <td>Fully connected, multilayer neural network</td>
+                  <td>0.83</td>
+                  <td>0.75</td>
+                </tr>
+              </table>
 
 # Prediction pipeline
 
