@@ -3,7 +3,7 @@
 
 Our research goal was to apply state-of-the-art machine learning techniques to reveal and predict such possible links between the mutation status and the outcome. 
 
-The model is based on 67708 SARS-CoV-2 genomes and corresponding patient data from the GISAID database. After rigorous data cleaning and preprocessing the machine learning models were trained with not only the single nucleotide substitutions, but mutations affecting UTR regions as well. The training set was further stratified to time-periods and age groups.
+The model is based on 97131 SARS-CoV-2 genomes and corresponding patient data from the GISAID database. After rigorous data cleaning and preprocessing the machine learning models were trained with not only the single nucleotide substitutions, but mutations affecting UTR regions as well. The training set was further stratified to time-periods and age groups.
 
 It also provides a prediction pipeline, where one can predict the outcome of the disease from a genome sample. The uploaded genome is analyzed and a prediction is made by one of the suitable models based on the user’s choice. Next to the prediction, we also output the found annotated mutations for the sample.
 
@@ -13,7 +13,7 @@ It also provides a prediction pipeline, where one can predict the outcome of the
 </p>
 
 ## Data
-The SARS-CoV-2 samples are downloaded from the GISAID database. The samples that have patient status information and were uploaded to the database between 01/01/2020 and 12/31/2021 are used in the train set generation. Patient statuses are mapped to severe and mild values; severe and deceased patient statuses are mapped to severe, non-hospitalized and asymptomatic samples are mapped to mild. Samples with hospitalized or other patient statuses are filtered out, as well as samples with invalid patient age or non-human host.
+The SARS-CoV-2 samples are downloaded from the GISAID database. The samples that have patient status information and were uploaded to the database between 01/01/2020 and 08/30/2022 are used in the train set generation. Patient statuses are mapped to severe and mild values; severe and deceased patient statuses are mapped to severe, non-hospitalized and asymptomatic samples are mapped to mild. Samples with hospitalized or other patient statuses are filtered out, as well as samples with invalid patient age or non-human host.
 
 The NCBI SARS-CoV-2  (hCoV-19/Wuhan/WIV04/2019) genome was used as a reference genome in the quality control and the mutation detection part of the pipeline. The annotations were found by SNPEff with reference id NC_045512.2.
 
@@ -21,7 +21,7 @@ The NCBI SARS-CoV-2  (hCoV-19/Wuhan/WIV04/2019) genome was used as a reference g
 
 The sequence IDs are replaced with unique IDs. Sequences that do not match the following prerequisites were filtered out:
 
-* The length of the sequences: 5-35000 bases.
+* The length of the sequences: 26000-33000 bases.
 * The ACGT ratio of the sequences is higher than 0.95.
 * The congruence score of the alignment to the reference genome is higher than 0.75.
 
@@ -36,7 +36,7 @@ The aggregated mutation table is converted to VCF format, and it is annotated wi
 * in case of coding regions: {protein name}_{mutation in HGVS format}
 * in case of UTR regions: {protein name before}-{protein name after}_n.{mutation in HGVS format}
 
-The synonym and rare mutations - that appeared less than 10% of the severe samples and less than 10% of the mild samples -  are filtered out. 251 mutations were kept including insertions, deletions and substractions in the coding and non-coding regions. The neighboring SNVs are grouped together as one mutation.
+The synonym and rare mutations - that appeared less than 10% of the severe samples and less than 10% of the mild samples -  are filtered out. 1123 mutations were kept including insertions, deletions and substractions in the coding and non-coding regions. The neighboring SNVs are grouped together as one mutation.
 
 # Models
 
@@ -45,22 +45,22 @@ The synonym and rare mutations - that appeared less than 10% of the severe sampl
 <img src="https://user-images.githubusercontent.com/18504544/162149979-0865d5fc-679e-4a05-86e8-f8c5b37a0e17.png" width="900"/>
 </p>
 
-The training set includes 5892 severe and 5892 mild samples, with 251 mutations and the age of the patient as the features.
+The training set includes 7434 severe and 7434 mild samples, with 1123 mutations and the age of the patient as the features.
 
 The training data is stratified on the collection date of the sample, meaning that for each severe sample a mild sample is chosen to the training set that is collected in the same quarter as the severe sample.
 
-Statistically Equivalent Signature (SES) algorithm (with hyper-parameters: maxK = 2, alpha = 0.05 and budget = 3 * nvars) is used for feature selection. The number of selected features is 25.
+LASSO Feature Selection (penalty=1.0) is used for feature selection. The number of selected features is 50.
 
 Ridge Logistic Regression (with penalty hyper-parameter lambda = 1.0) is used for prediction. The target of the prediction is the cohort (mild or severe) of the sample, 1 meaning severe, 0 meaning mild. The relative strength of the predictors based on the logistic model is shown in the following figure.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/18504544/162150280-80a3f82f-4e5d-49ec-a8fb-92faf411e03b.png" width="1000"/>
+<img src="https://user-images.githubusercontent.com/18504544/208408841-816132f2-4765-4acd-ba15-6c00f2aa3340.png" width="1000"/>
 </p>
 
 The ROC of the final model and the density plot of the cross-validated predicted probability of belonging to a specific class against the actual class of the samples are shown in the next figures.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/18504544/162150344-d9ba9b39-dfb1-4ccf-9c62-6421af73c190.png" width="450"/> <img src="https://user-images.githubusercontent.com/18504544/162150368-9b259da5-511b-4d5a-afd8-4c9952586421.png" width="700"/>
+<img src="https://user-images.githubusercontent.com/18504544/208409248-ac0a7554-6571-4cdb-b7aa-48968a4cdcea.png" width="450"/> <img src="https://user-images.githubusercontent.com/18504544/208409288-5cfa965b-bbce-4b69-b50e-81d4e52d567d.png" width="700"/>
 </p>
 
 ## CovidOutcome with Jadbio excluding age
@@ -68,22 +68,22 @@ The ROC of the final model and the density plot of the cross-validated predicted
 <img src="https://user-images.githubusercontent.com/18504544/162150435-90f5244d-99d6-4741-98e9-3733b784e510.png" width="850"/>
 </p>
 
-The training set includes 5271 severe and 5271 mild samples, with 251 mutations as the features. 
+The training set includes 6734 severe and 6734 mild samples, with 1123 mutations as the features. 
 
 The training data is stratified on the collection date of the sample and the age category of the patient (0-39, 40-49, 50-59, 60-69, 70-79, 80-89, 90-), meaning for each severe sample a mild sample is chosen to the training set that is collected in the same quarter and from the same age category as the severe sample.
 
-Statistically Equivalent Signature (SES) algorithm (with hyper-parameters: maxK = 2, alpha = 0.05 and budget = 3 * nvars) is used for feature selection. The number of selected features is 25.
+LASSO Feature Selection (penalty=1.0) is used for feature selection. The number of selected features is 50.
 
 Ridge Logistic Regression (with penalty hyper-parameter lambda = 1.0) is used for prediction. The target of the prediction is the cohort (mild or severe) of the sample, 1 meaning severe 0 meaning mild. The relative strength of the predictors based on the logistic model is shown in the following figure.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/18504544/162152606-3e125fdc-9f09-43b1-8ef0-fae6d8d08fc7.png" width="1000"/>
+<img src="https://user-images.githubusercontent.com/18504544/208409000-6cbd4471-4144-4799-b9c9-28ab23214b3e.png" width="1000"/>
 </p>
 
 The ROC of the final model and the density plot of the cross-validated predicted probability of belonging to a specific class against the actual class of the samples are shown in the next figures.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/18504544/162152761-e7d3cc31-d650-4c14-9649-e6d037263c28.png" width="450"/> <img src="https://user-images.githubusercontent.com/18504544/162150509-c1b9c469-225d-401d-a85c-bc2b596e7b66.png" width="700"/>
+<img src="https://user-images.githubusercontent.com/18504544/208409094-85704502-3adc-486e-ae75-c9081875767d.png" width="450"/> <img src="https://user-images.githubusercontent.com/18504544/208409167-e662feb3-b6ba-4a52-a5a5-fd6daf41ccfa.png" width="700"/>
 </p>
 
 ## Model: CovidOutcome with deep learning including age
@@ -92,7 +92,7 @@ The ROC of the final model and the density plot of the cross-validated predicted
 <img src="https://user-images.githubusercontent.com/18504544/176853744-2c572ecd-a3af-47bc-b4de-e6e58bbbb7d0.jpeg" width="850"/>
 </p>
 
-The training set includes 5892 severe and 5892 mild samples, with 251 mutations and the age of the patient as the features.
+The training set includes 7434 severe and 7434 mild samples, with 1123 mutations and the age of the patient as the features.
 
 The training data is stratified on the collection date of the sample, meaning that for each severe sample a mild sample is chosen to the training set that is collected in the same quarter as the severe sample.
 
@@ -104,7 +104,7 @@ We applied a fully connected, multilayer neural network consisting of 7 layers o
 <img src="https://user-images.githubusercontent.com/18504544/176853609-674b7625-b6f8-4145-96c0-24d23cdff10e.jpeg" width="850"/>
 </p>
 
-The training set includes 5271 severe and 5271 mild samples, with 251 mutations as the features.
+The training set includes 6734 severe and 6734 mild samples, with 1123 mutations as the features.
 
 The training data is stratified on the collection date of the sample and the age category of the patient (0-39, 40-49, 50-59, 60-69, 70-79, 80-89, 90-), meaning for each severe sample a mild sample is chosen to the training set that is collected in the same quarter and from the same age category as the severe sample.
 
@@ -123,15 +123,15 @@ The estimated model performances (Area under ROC and prediction accuracy) using 
                 </tr>
                 <tr>
                   <td>CovidOutcome with Jadbio including age</td>
-                  <td>Statistically Equivalent Signature / Ridge Logistic Regression</td>
+                  <td>LASSO Feature Selection / Ridge Logistic Regression</td>
                   <td>0.88</td>
                   <td>0.81</td>
                 </tr>
                 <tr>
                   <td>CovidOutcome with Jadbio excluding age</td>
-                  <td>Statistically Equivalent Signature / Ridge Logistic Regression</td>
-                  <td>0.75</td>
-                  <td>0.67</td>
+                  <td>LASSO Feature Selection / Ridge Logistic Regression</td>
+                  <td>0.79</td>
+                  <td>0.71</td>
                 </tr>
                 <tr>
                   <td>CovidOutcome with deepl learning including age</td>
@@ -167,7 +167,7 @@ The prediction values are classified as the following:
 
 # Limitations
 
-As many studies showed from the start of the covid-19 pandemic, the main factor of the outcome of the disease is the age of the patient. We trained on data that included the patient’s age as well as on data that was stratified to age groups. We found that excluding age from the data, the models reached significantly lower performance (accuracy of 0.826 versus 0.714). This shows that the mutations present in the virus affects the outcome much less than the patient's age.
+As many studies showed from the start of the covid-19 pandemic, the main factor of the outcome of the disease is the age of the patient. We trained on data that included the patient’s age as well as on data that was stratified to age groups. We found that excluding age from the data, the models reached significantly lower performance (accuracy of 0.807 versus 0.712). This shows that the mutations present in the virus affects the outcome much less than the patient's age.
 
 Analyzing the metadata of the samples, we found that the ratio of severe samples of all samples are highly variable over the countries. For example, the ratio of severe samples is much lower in France (0.004) than in Italy (0.1112) in the studied samples. The models have found some mutations that are mostly prevalent in countries that’s severe ratio is significantly different than the average (0.0895), for example, NSP2 K81N or NS3a P104dup. We can not conclude whether these mutations play a role in the disease outcome or not.
 
